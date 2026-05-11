@@ -8,9 +8,23 @@ Original file is located at
 """
 
 scores = input().split()
+
 count = 0
+max_score = int(scores[0])
+min_score = int(scores[0])
+
 for i in scores:
-    if int(i) < 60:
+    score = int(i)
+
+    if score < 60:
         count = count + 1
 
-print(count)
+    if score > max_score:
+        max_score = score
+
+    if score < min_score:
+        min_score = score
+
+print("不及格人數：", count)
+print(f"Max：{max_score} Min：{min_score}")
+
